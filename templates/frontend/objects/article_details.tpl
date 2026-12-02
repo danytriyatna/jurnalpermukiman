@@ -457,7 +457,8 @@
 							{if $publication->getLocalizedData('copyrightHolder')}
 								<p>{translate|escape key="submission.copyrightStatement" copyrightHolder=$publication->getLocalizedData('copyrightHolder') copyrightYear=$publication->getData('copyrightYear')}</p>
 							{/if}
-							{$ccLicenseBadge}
+							{assign var="localCcBadgeUrl" value="`$baseUrl`/public/journals/1/cc-by-nc-nd-88x31.png"}
+							{$ccLicenseBadge|replace:'//i.creativecommons.org/l/by-nc-nd/4.0/88x31.png':$localCcBadgeUrl|replace:'//i.creativecommons.org':'https://i.creativecommons.org'}
 						{else}
 							<a href="{$publication->getData('licenseUrl')|escape}" class="copyright">
 								{if $publication->getLocalizedData('copyrightHolder')}
