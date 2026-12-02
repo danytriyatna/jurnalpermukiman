@@ -59,12 +59,12 @@ $updates = [
         'api_key_secret' => $envOr('OJS_API_KEY_SECRET', ''),
     ],
     'mqc' => [
-        'api_url' => $envOr('OJS_MQC_API_URL', 'http://jp-mqc:3000/api/check-submission'),
+        'api_url' => $envOr('OJS_MQC_API_URL', 'http://jp-mqc:3000/mqc/api/check-submission'),
         'api_key' => $envOr('OJS_MQC_API_KEY', ''),
     ],
     'jp_insight' => [
         'widget_enabled' => in_array(strtolower(trim($envOr('CHAT_JP', 'false'), " \t\n\r\0\x0B\"'")), ['1', 'true', 'on', 'yes'], true) ? 'On' : 'Off',
-        'widget_endpoint' => $envOr('JP_INSIGHT_WIDGET_ENDPOINT', 'http://localhost:3001/api/widget/chat'),
+        'widget_endpoint' => $envOr('JP_INSIGHT_WIDGET_ENDPOINT', 'http://localhost:3001/insight/api/widget/chat'),
     ],
 ];
 

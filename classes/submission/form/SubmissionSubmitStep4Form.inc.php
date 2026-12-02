@@ -197,7 +197,7 @@ class SubmissionSubmitStep4Form extends PKPSubmissionSubmitStep4Form {
 				return;
 			}
 
-			$mqcUrl = Config::getVar('mqc', 'api_url') ?: 'http://localhost:3000/api/check-submission';
+			$mqcUrl = Config::getVar('mqc', 'api_url') ?: 'http://localhost:3000/mqc/api/check-submission';
 			$mqcKey = trim((string) Config::getVar('mqc', 'api_key'));
 			if ($mqcKey === '') {
 				error_log("[MQC Sync Warning] Konfigurasi [mqc] api_key kosong di config.inc.php.");

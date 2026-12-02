@@ -179,7 +179,7 @@ function jp_widget_resolve_upstream_targets(array $ini = [], ?bool $inDockerOver
     $inDocker = $inDockerOverride
         ?? (is_file('/.dockerenv') || getenv('OJS_DB_HOST') === 'jp-mariadb');
     if ($inDocker) {
-        $pushUnique('http://jp-insight:3000/api/widget/chat');
+        $pushUnique('http://jp-insight:3000/insight/api/widget/chat');
     }
 
     $envWidget = getenv('JP_INSIGHT_WIDGET_ENDPOINT');
@@ -193,7 +193,7 @@ function jp_widget_resolve_upstream_targets(array $ini = [], ?bool $inDockerOver
         $pushUnique((string) $ini['jp_insight']['widget_endpoint']);
     }
 
-    $pushUnique('http://localhost:3001/api/widget/chat');
+    $pushUnique('http://localhost:3001/insight/api/widget/chat');
 
     return $targets;
 }
