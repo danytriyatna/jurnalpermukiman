@@ -69,13 +69,7 @@
 				<a href="{url router=$smarty.const.ROUTE_PAGE page="OpenAccessPolicy"}">Open Access Policy</a>
 				<a href="{url router=$smarty.const.ROUTE_PAGE page="PublicationFrequency"}">Publication Frequency</a>
 				<a href="{url router=$smarty.const.ROUTE_PAGE page="ArchivingPolicy"}">Archiving Policy</a>
-				{if $isUserLoggedIn}
-					<a href="{url router=$smarty.const.ROUTE_PAGE page="stats"}">Journal Statistics</a>
-				{elseif !$requestedPage || $requestedPage === 'index'}
-					<a href="#editorialWorkflowHeading" data-jp-open-insights="1">Journal Statistics</a>
-				{else}
-					<a href="{url router=$smarty.const.ROUTE_PAGE page="index"}#editorialWorkflowHeading">Journal Statistics</a>
-				{/if}
+				{* Hidden per request: Journal Statistics link in footer *}
 			</div>
 		</div>
 

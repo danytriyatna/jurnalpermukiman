@@ -575,7 +575,7 @@ a.jp_hero_badge:hover {
   margin: 0 !important;
   display: flex !important;
   flex-direction: column !important;
-  gap: 20px !important;
+  gap: 14px !important;
 }
 @media (max-width: 992px) {
   .pkp_structure_content.has_sidebar {
@@ -1912,7 +1912,7 @@ a.jp_hero_badge:hover {
   width: auto !important;
   height: auto !important;
   min-height: auto !important;
-  padding: 6px 10px !important;
+  padding: 4px 8px !important;
   background: #FAF7F5 !important;
   border: 1px solid #E7E5E4 !important;
   border-radius: 8px !important;
@@ -1932,7 +1932,7 @@ a.jp_hero_badge:hover {
 .pkp_structure_sidebar > #customblock-data-kunjungan.block_custom .content img[src*="flagcounter"],
 .pkp_structure_sidebar > #customblock-data-kunjungan.block_custom .content img[src*="counter"] {
   display: block !important;
-  width: 158px !important;
+  width: 110px !important;
   max-width: 100% !important;
   height: auto !important;
   max-height: none !important;
@@ -2167,6 +2167,11 @@ a.jp_hero_badge:hover {
   margin: 0 0 16px 0 !important;
   font-size: 13px !important;
   color: #78716C !important;
+}
+
+.pkp_structure_main > .page:not(.page_index_journal) .cmp_breadcrumbs ol {
+  padding-left: 0 !important;
+  margin: 0 !important;
 }
 
 .cmp_breadcrumbs a {
@@ -2415,8 +2420,16 @@ a.jp_hero_badge:hover {
   flex-direction: row !important;
   align-items: flex-start !important;
   gap: 32px !important;
+  width: 100% !important;
   margin: 0 !important;
+  padding: 0 !important;
   border: none !important;
+}
+
+.obj_article_details .row::before,
+.obj_article_details .row::after {
+  display: none !important;
+  content: none !important;
 }
 
 .obj_article_details .main_entry {
@@ -2424,10 +2437,12 @@ a.jp_hero_badge:hover {
   width: auto !important;
   min-width: 0 !important;
   float: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
   border-right: none !important;
   display: flex !important;
   flex-direction: column !important;
-  gap: 20px !important;
+  gap: 14px !important;
 }
 
 .obj_article_details .entry_details {
@@ -2472,6 +2487,21 @@ a.jp_hero_badge:hover {
   margin: 0 !important;
   padding: 12px 0 !important;
   border-bottom: 1px solid #F0ECE9 !important;
+}
+
+.obj_article_details ul.authors,
+.pkp_structure_main > .page:not(.page_index_journal) .obj_article_details ul.authors,
+.pkp_structure_main > .page:not(.page_index_journal) .obj_article_details ul.value {
+  padding-left: 0 !important;
+  margin: 0 !important;
+  list-style: none !important;
+}
+
+.pkp_structure_main > .page:not(.page_index_journal) .obj_article_details .main_entry .item:not(.abstract),
+.pkp_structure_main > .page:not(.page_index_journal) .obj_article_details .entry_details .item.cover_image,
+.pkp_structure_main > .page:not(.page_index_journal) .obj_article_details .entry_details .item.galleys {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
 }
 
 .obj_article_details .item.authors .name {
@@ -2651,15 +2681,14 @@ a.jp_hero_badge:hover {
   font-weight: 800 !important;
 }
 
-/* Abstract Callout */
+/* Abstract Section (Flush Left Aligned with Content) */
 .obj_article_details .item.abstract {
-  background: #FAF7F5 !important;
-  border: 1px solid #EDE6E1 !important;
-  border-left: 4px solid #A63A1E !important;
-  border-radius: 0 10px 10px 0 !important;
-  padding: 22px 26px !important;
-  margin: 10px 0 !important;
-  text-align: justify !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 12px 0 !important;
+  margin: 6px 0 !important;
+  text-align: left !important;
 }
 
 .obj_article_details .item.abstract .label {
@@ -2677,7 +2706,7 @@ a.jp_hero_badge:hover {
   color: #374151 !important;
   font-size: 14.5px !important;
   margin: 0 !important;
-  text-align: justify !important;
+  text-align: left !important;
 }
 
 /* Keywords Capsule Pills */
@@ -2733,11 +2762,15 @@ a.jp_hero_badge:hover {
   font-size: 13.5px !important;
   line-height: 1.65 !important;
   color: #4B5563 !important;
-  text-align: justify !important;
+  text-align: left !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
 }
 
 .obj_article_details .item.references .value a {
   color: #A63A1E !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
   word-break: break-all !important;
 }
 

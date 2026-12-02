@@ -1123,7 +1123,7 @@
     align-items: center !important;
     gap: 8px !important;
     float: none !important;
-    margin: 0 !important;
+    margin: 0 0 0 auto !important;
     padding: 0 !important;
     list-style: none !important;
   }
@@ -2221,13 +2221,13 @@
   }
 
   #stageTabs .pkp_workflow_content {
-    width: 71% !important;
+    width: 75% !important;
     float: left !important;
-    padding-right: 1.75rem !important;
+    padding-right: 1rem !important;
     box-sizing: border-box !important;
   }
   #stageTabs .pkp_workflow_sidebar {
-    width: 29% !important;
+    width: 25% !important;
     float: right !important;
     padding-left: 0.5rem !important;
     box-sizing: border-box !important;
@@ -2237,10 +2237,9 @@
   #submissionFilesGridDiv,
   #queriesGrid {
     margin-bottom: 1.75rem !important;
-    overflow-x: auto !important;
-    overflow-y: hidden !important;
-    -webkit-overflow-scrolling: touch !important;
+    overflow: visible !important;
     width: 100% !important;
+    max-width: 100% !important;
     border-radius: 12px !important;
   }
 
@@ -2248,14 +2247,15 @@
   #stageTabs .pkp_workflow_content #queriesGrid .pkp_controllers_grid,
   #submissionFilesGridDiv .pkp_controllers_grid,
   #queriesGrid .pkp_controllers_grid {
-    display: inline-block !important;
-    width: max-content !important;
-    min-width: 100% !important;
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
     vertical-align: top !important;
     margin-bottom: 0 !important;
     border: 1px solid #E2E8F0 !important;
     border-radius: 12px !important;
-    overflow: visible !important;
+    overflow: hidden !important;
     box-sizing: border-box !important;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03) !important;
     background: #FFFFFF !important;
@@ -2285,6 +2285,16 @@
     background: linear-gradient(180deg, #FFFFFF 0%, #FAF8F6 100%) !important;
   }
 
+  #submissionFilesGridDiv .pkp_controllers_grid > .header::before,
+  #submissionFilesGridDiv .pkp_controllers_grid > .header::after,
+  #queriesGrid .pkp_controllers_grid > .header::before,
+  #queriesGrid .pkp_controllers_grid > .header::after,
+  .pkp_workflow_content .pkp_controllers_grid > .header::before,
+  .pkp_workflow_content .pkp_controllers_grid > .header::after {
+    display: none !important;
+    content: none !important;
+  }
+
   #submissionFilesGridDiv .pkp_controllers_grid > .header h4,
   #queriesGrid .pkp_controllers_grid > .header h4,
   .pkp_workflow_content .pkp_controllers_grid > .header h4 {
@@ -2304,7 +2314,7 @@
     align-items: center !important;
     gap: 8px !important;
     float: none !important;
-    margin: 0 !important;
+    margin: 0 0 0 auto !important;
     padding: 0 !important;
     list-style: none !important;
   }
@@ -2350,29 +2360,29 @@
     background: #C13D0D !important;
   }
 
-  /* Min-width tabel agar teks panjang tidak terpotong dan bisa di-scroll ke samping */
+  /* Fit 100% di dalam kolom utama tanpa horizontal scroll agar tombol aksi selalu terlihat */
   #submissionFilesGridDiv table,
   #queriesGrid table,
   [id^="component-grid-files-submission-"] table,
   [id^="component-grid-queries-queriesgrid-"] table {
-    min-width: 860px !important;
+    min-width: 0 !important;
     width: 100% !important;
-    table-layout: auto !important;
+    table-layout: fixed !important;
     border-collapse: collapse !important;
   }
 
   /* Override inline col widths */
   #submissionFilesGridDiv col.column-name,
   [id^="component-grid-files-submission-"] col.column-name {
-    width: 44% !important;
+    width: 46% !important;
   }
   #submissionFilesGridDiv col.column-date,
   [id^="component-grid-files-submission-"] col.column-date {
-    width: 18% !important;
+    width: 20% !important;
   }
   #submissionFilesGridDiv col.column-type,
   [id^="component-grid-files-submission-"] col.column-type {
-    width: 38% !important;
+    width: 34% !important;
   }
 
   /* Table Head & Row Padding */
@@ -2380,7 +2390,7 @@
   #submissionFilesGridDiv td,
   [id^="component-grid-files-submission-"] th,
   [id^="component-grid-files-submission-"] td {
-    padding: 11px 16px !important;
+    padding: 10px 12px !important;
     vertical-align: middle !important;
   }
 
@@ -2388,9 +2398,21 @@
   #submissionFilesGridDiv th:nth-child(1),
   #submissionFilesGridDiv td:nth-child(1),
   [id^="component-grid-files-submission-"] th:nth-child(1),
+  [id^="component-grid-files-submission-"] td:nth-child(1),
+  #submissionFilesGridDiv td:nth-child(1) .gridCellContainer,
+  #submissionFilesGridDiv td:nth-child(1) a,
+  [id^="component-grid-files-submission-"] td:nth-child(1) .gridCellContainer,
+  [id^="component-grid-files-submission-"] td:nth-child(1) a {
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+  }
+  #submissionFilesGridDiv th:nth-child(1),
+  #submissionFilesGridDiv td:nth-child(1),
+  [id^="component-grid-files-submission-"] th:nth-child(1),
   [id^="component-grid-files-submission-"] td:nth-child(1) {
-    width: 44% !important;
-    min-width: 340px !important;
+    width: 46% !important;
+    min-width: 0 !important;
   }
 
   /* Kolom 2: Tanggal (Date) */
@@ -2398,25 +2420,25 @@
   #submissionFilesGridDiv td:nth-child(2),
   [id^="component-grid-files-submission-"] th:nth-child(2),
   [id^="component-grid-files-submission-"] td:nth-child(2) {
-    width: 18% !important;
-    min-width: 150px !important;
-    white-space: nowrap !important;
+    width: 20% !important;
+    min-width: 0 !important;
+    white-space: normal !important;
   }
 
-  /* Kolom 3: Tipe Komponen (Component) - Header TH & Body TD Selaras Memanjang */
+  /* Kolom 3: Tipe Komponen (Component) */
   #submissionFilesGridDiv th:nth-child(3),
   #submissionFilesGridDiv td:nth-child(3),
   #submissionFilesGridDiv td:last-child,
   [id^="component-grid-files-submission-"] th:nth-child(3),
   [id^="component-grid-files-submission-"] td:nth-child(3),
   [id^="component-grid-files-submission-"] td:last-child {
-    width: 38% !important;
-    min-width: 290px !important;
-    white-space: nowrap !important;
+    width: 34% !important;
+    min-width: 0 !important;
+    white-space: normal !important;
     text-align: left !important;
   }
 
-  /* Pastikan seluruh teks di Kolom 3 (Results of the manuscript review) dan header Component nowrap & tampil utuh */
+  /* Pastikan teks di Kolom 3 dapat wrap rapi tanpa memicu scroll samping */
   #submissionFilesGridDiv th:nth-child(3),
   [id^="component-grid-files-submission-"] th:nth-child(3),
   #submissionFilesGridDiv td:nth-child(3) .gridCellContainer,
@@ -2427,11 +2449,12 @@
   [id^="component-grid-files-submission-"] td:nth-child(3) .label,
   [id^="component-grid-files-submission-"] td:last-child .gridCellContainer,
   [id^="component-grid-files-submission-"] td:last-child .label {
-    white-space: nowrap !important;
+    white-space: normal !important;
     display: inline-flex !important;
     align-items: center !important;
     overflow: visible !important;
     text-overflow: clip !important;
+    word-break: break-word !important;
   }
 
   /* ==========================================================================
@@ -2440,8 +2463,12 @@
   .pkp_controllers_grid .has_extras td:first-child:not(:has(input[type="checkbox"])),
   .pkp_controllers_grid .has_extras td.first_column:not(:has(input[type="checkbox"])),
   .pkp_controllers_grid .row_controls td:first-child:not(:has(input[type="checkbox"])),
-  .pkp_controllers_grid .row_controls td.first_column:not(:has(input[type="checkbox"])) {
-    padding-left: 3rem !important;
+  .pkp_controllers_grid .row_controls td.first_column:not(:has(input[type="checkbox"])),
+  #submissionFilesGridDiv .has_extras td:first-child:not(:has(input[type="checkbox"])),
+  #submissionFilesGridDiv .has_extras td.first_column:not(:has(input[type="checkbox"])),
+  [id^="component-grid-files-submission-"] .has_extras td:first-child:not(:has(input[type="checkbox"])),
+  [id^="component-grid-files-submission-"] .has_extras td.first_column:not(:has(input[type="checkbox"])) {
+    padding-left: 2.85rem !important;
   }
 
   .pkp_controllers_grid .show_extras,
@@ -2471,9 +2498,24 @@
   .pkp_controllers_grid .has_extras td.first_column .gridCellContainer,
   .pkp_controllers_grid .has_extras td:first-child .gridCellContainer {
     margin-left: 0.35rem !important;
-    display: inline-flex !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
     align-items: center !important;
-    gap: 8px !important;
+    gap: 6px !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  #submissionFilesGridDiv td,
+  #queriesGrid td,
+  #submissionFilesGridDiv .gridCellContainer,
+  #queriesGrid .gridCellContainer,
+  #submissionFilesGridDiv .gridCellContainer a,
+  #queriesGrid .gridCellContainer a {
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+    max-width: 100% !important;
   }
 
   /* Spacing badge file extension / ID angka terhadap link nama file */

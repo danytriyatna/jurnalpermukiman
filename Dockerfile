@@ -17,6 +17,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
   && docker-php-ext-install -j"$(nproc)" \
     curl \
     gd \
+    gettext \
     intl \
     mbstring \
     mysqli \
