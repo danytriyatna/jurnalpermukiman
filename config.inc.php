@@ -533,7 +533,7 @@ log_web_service_info = Off
 [mqc]
 
 ; URL endpoint ingest API MQC
-api_url = "http://localhost:3000/api/check-submission"
+api_url = "http://localhost:3000/mqc/api/check-submission"
 
 ; Kunci rahasia bersama (harus cocok dengan MQC_API_SECRET di .env.local MQC)
 api_key = "8f4b2e91c6d07a35e81f49b0c2d76a193f85e4c2a1b09d87e6c5a4f3b2d190e8"

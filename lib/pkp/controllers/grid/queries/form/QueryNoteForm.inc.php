@@ -189,7 +189,7 @@ class QueryNoteForm extends Form {
 			if (!$submissionId) return;
 
 			// Periksa apakah konfigurasi MQC ada di config.inc.php
-			$mqcUrl = Config::getVar('mqc', 'api_url') ?: 'http://localhost:3000/api/check-submission';
+			$mqcUrl = Config::getVar('mqc', 'api_url') ?: 'http://localhost:3000/mqc/api/check-submission';
 			$mqcKey = trim((string) Config::getVar('mqc', 'api_key'));
 			if ($mqcKey === '') {
 				return;
