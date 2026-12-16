@@ -1619,11 +1619,20 @@
         body: JSON.stringify({ question: q }),
       });
 
-      const data = await res.json();
+      let data = null;
+      try {
+        data = await res.json();
+      } catch (_jsonErr) {
+        data = null;
+      }
       if (!res.ok) {
+        const fallbackMsg =
+          res.status === 503 || res.status === 429
+            ? "Layanan AI sedang mengalami kepadatan permintaan sementara. Silakan coba kirim ulang beberapa saat lagi."
+            : "Gagal mendapatkan respon dari server JP-Insight.";
         finalizeBotBubble(
           botTarget,
-          data.error || "Gagal mendapatkan respon dari server JP-Insight.",
+          (data && data.error) || fallbackMsg,
           [],
           reqSeq,
           { retryQuery: q },

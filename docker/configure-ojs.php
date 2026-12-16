@@ -66,6 +66,17 @@ $updates = [
         'widget_enabled' => in_array(strtolower(trim($envOr('CHAT_JP', 'false'), " \t\n\r\0\x0B\"'")), ['1', 'true', 'on', 'yes'], true) ? 'On' : 'Off',
         'widget_endpoint' => $envOr('JP_INSIGHT_WIDGET_ENDPOINT', 'http://localhost:3001/insight/api/widget/chat'),
     ],
+    'email' => [
+        'smtp' => $envOr('OJS_SMTP', 'Off'),
+        'smtp_server' => $envOr('OJS_SMTP_SERVER', ''),
+        'smtp_port' => $envOr('OJS_SMTP_PORT', '587'),
+        'smtp_auth' => $envOr('OJS_SMTP_AUTH', 'tls'),
+        'smtp_username' => $envOr('OJS_SMTP_USER', ''),
+        'smtp_password' => $envOr('OJS_SMTP_PASSWORD', ''),
+        'allow_envelope_sender' => $envOr('OJS_ALLOW_ENVELOPE_SENDER', 'Off'),
+        'default_envelope_sender' => $envOr('OJS_DEFAULT_ENVELOPE_SENDER', ''),
+        'force_default_envelope_sender' => $envOr('OJS_FORCE_DEFAULT_ENVELOPE_SENDER', 'Off'),
+    ],
 ];
 
 $formatValue = static function (string $key, string $val): string {
@@ -76,7 +87,7 @@ $formatValue = static function (string $key, string $val): string {
     $bareKeys = [
         'installed', 'trust_x_forwarded_for', 'restful_urls', 'port',
         'charset_normalization', 'force_ssl', 'force_login_ssl', 'session_check_ip',
-        'widget_enabled',
+        'widget_enabled', 'smtp', 'smtp_port', 'allow_envelope_sender', 'force_default_envelope_sender',
     ];
     if (in_array($key, $bareKeys, true) && preg_match('/^(On|Off|[0-9]+)$/i', $val)) {
         return $val;
