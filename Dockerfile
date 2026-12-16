@@ -25,7 +25,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     pdo_mysql \
     xml \
     zip \
-  && a2enmod rewrite headers expires access_compat \
+  && a2enmod rewrite headers expires deflate access_compat \
   && rm -rf /var/lib/apt/lists/*
 
 COPY docker/php.ini /usr/local/etc/php/conf.d/ojs.ini
