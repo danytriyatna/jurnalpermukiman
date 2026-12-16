@@ -117,6 +117,13 @@
     padding: 0 0.75rem 0.45rem !important;
     margin: 0 !important;
   }
+  .app__navGroup .app__navItem--hasSubmenu:hover,
+  .app__navItem--hasSubmenu:hover {
+    background: transparent !important;
+    color: rgba(255, 255, 255, 0.62) !important;
+    transform: none !important;
+    cursor: default !important;
+  }
 
   .app__navItem[data-menu-key] {
     display: flex !important;
